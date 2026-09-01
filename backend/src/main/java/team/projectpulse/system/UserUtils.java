@@ -25,7 +25,8 @@ public class UserUtils {
     public Integer getUserId() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         if (auth == null || !auth.isAuthenticated()) {
-            throw new IllegalStateException("No authenticated principal found in the security context");
+            throw new org.springframework.security.authentication.InsufficientAuthenticationException(
+                    "No authenticated principal found in the security context");
         }
 
         Object principal = auth.getPrincipal();
