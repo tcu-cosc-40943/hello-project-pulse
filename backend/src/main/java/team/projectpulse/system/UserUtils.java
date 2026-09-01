@@ -24,19 +24,26 @@ public class UserUtils {
 
     public Integer getUserId() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth == null || !auth.isAuthenticated()) return null;
+        if (auth == null || !auth.isAuthenticated()) {
+            throw new IllegalStateException("No authenticated principal found in the security context");
+        }
 
         Object principal = auth.getPrincipal();
-        if (!(principal instanceof Jwt jwt)) return null;
+        if (!(principal instanceof Jwt jwt)) {
+            throw new IllegalStateException("Authenticated principal is not a JWT");
+        }
 
         Object claim = jwt.getClaim("userId");
-        if (claim == null) return null;
+        if (claim == null) {
+            throw new IllegalStateException("JWT does not contain a userId claim");
+        }
 
         if (claim instanceof Integer i) return i;
         if (claim instanceof Long l) return l.intValue();
         if (claim instanceof String s) return Integer.valueOf(s);
 
-        return null;
+        throw new IllegalStateException(
+                "JWT userId claim is not a supported numeric type: " + claim.getClass().getName());
     }
 
     public Integer getUserCourseId() {
