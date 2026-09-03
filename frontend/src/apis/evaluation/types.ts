@@ -41,6 +41,12 @@ export interface UpdatePeerEvaluationResponse {
   data: PeerEvaluation
 }
 
+export interface SendPeerEvaluationReceiptResponse {
+  flag: boolean
+  code: number
+  message: string
+}
+
 export interface PeerEvaluationAverage {
   studentId: number
   week: string
