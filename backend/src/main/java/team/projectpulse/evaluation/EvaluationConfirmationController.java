@@ -4,6 +4,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import team.projectpulse.system.Result;
+import team.projectpulse.system.StatusCode;
 import team.projectpulse.student.Student;
 import team.projectpulse.system.EmailService;
 import team.projectpulse.system.UserUtils;
@@ -22,11 +24,20 @@ public class EvaluationConfirmationController {
     }
 
     @PostMapping("/weeks/{week}/receipt")
-    public void sendEvaluationReceipt(@PathVariable String week) {
+    public Result sendEvaluationReceipt(@PathVariable String week) {
         Student submitter = this.userUtils.getStudent();
         String email = submitter.getEmail();
         String sectionName = submitter.getSection().getSectionName();
-        this.emailService.sendPeerEvaluationConfirmationEmail(email, submitter.getFirstName() + " " + submitter.getLastName(), sectionName, week);
+        this.emailService.sendPeerEvaluationConfirmationEmail(
+                email,
+                submitter.getFirstName() + " " + submitter.getLastName(),
+                sectionName,
+                week);
+        return new Result(
+                true,
+                StatusCode.SUCCESS,
+                "Send evaluation receipt successfully",
+                null);
     }
 
 }

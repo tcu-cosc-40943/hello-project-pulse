@@ -8,7 +8,8 @@ import type {
   GeneratePeerEvaluationAveragesForOneStudentResponse,
   PeriodParams,
   GenerateWeeklyPeerEvaluationAveragesForSectionResponse,
-  GetWeeklyPeerEvaluationsForStudentResponse
+  GetWeeklyPeerEvaluationsForStudentResponse,
+  SendEvaluationReceiptResponse
 } from './types'
 
 enum API {
@@ -50,4 +51,6 @@ export const getWeeklyPeerEvaluationsForStudent = (studentId: number, week: stri
 
 // API: /evaluations/weeks/{week}/receipt
 export const sendPeerEvaluationSubmissionConfirmationEmail = (week: string) =>
-  request.post<any, void>(`${API.EVALUATIONS_ENDPOINT}/weeks/${week}/receipt`)
+   request.post<any, SendEvaluationReceiptResponse>(
+      `${API.EVALUATIONS_ENDPOINT}/weeks/${week}/receipt`
+    )
