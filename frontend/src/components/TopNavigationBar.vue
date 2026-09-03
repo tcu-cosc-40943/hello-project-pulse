@@ -78,10 +78,16 @@ const refresh = () => {
 }
 
 function goToFullScreen() {
-  const el = document.documentElement
-  const rfs = el.requestFullscreen
-  if (rfs) {
-    rfs.call(el)
+  if (document.fullscreenElement) {
+    if (document.exitFullscreen) {
+      document.exitFullscreen()
+    }
+  } else {
+    const el = document.documentElement
+    const rfs = el.requestFullscreen
+    if (rfs) {
+      rfs.call(el)
+    }
   }
 }
 
