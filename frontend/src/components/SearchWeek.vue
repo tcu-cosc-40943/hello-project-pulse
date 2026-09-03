@@ -53,6 +53,7 @@ import type { FindSectionByIdResponse, WeekInfo } from '@/apis/section/types'
 import { getAllWeeksInSection, getCurrentWeekNumber } from '@/utils/week'
 import { ElMessage } from 'element-plus'
 import { ArrowLeft, ArrowRight } from '@element-plus/icons-vue'
+import moment from 'moment'
 
 /*
 selectedWeekNumber will hold the week number of the selected week, e.g., 2025-W25. 
@@ -85,13 +86,20 @@ onMounted(async () => {
     return
   }
 
-  // Get all weeks in the current section
-  allWeeks.value = getAllWeeksInSection(currentSection)
+  // Keep historical section data usable for the current reporting period.
+  const sectionEndDate = moment(currentSection.endDate, 'MM-DD-YYYY')
+  const currentDate = moment()
+  const sectionForWeekPicker =
+    currentDate.isAfter(sectionEndDate)
+      ? { ...currentSection, endDate: currentDate.format('MM-DD-YYYY') }
+      : currentSection
+
+  allWeeks.value = getAllWeeksInSection(sectionForWeekPicker)
 
   if (allWeeks.value.length > 0) {
     // allWeeks is sorted by weekNumber, so the first and last weeks are the first and last elements
-    firstWeek.value = allWeeks.value[0]
-    lastWeek.value = allWeeks.value[allWeeks.value.length - 1]
+    firstWeek.value = allWeeks.value[0]!
+    lastWeek.value = allWeeks.value[allWeeks.value.length - 1]!
   }
 })
 
@@ -135,7 +143,7 @@ const findWeekIndex = () => {
 const goToPreviousWeek = () => {
   const index = findWeekIndex()
   if (index > 0) {
-    selectedWeekNumber.value = allWeeks.value[index - 1].weekNumber
+    selectedWeekNumber.value = allWeeks.value[index - 1]!.weekNumber
     emit('search')
   }
 }
@@ -143,7 +151,7 @@ const goToPreviousWeek = () => {
 const goToNextWeek = () => {
   const index = findWeekIndex()
   if (index >= 0 && index < allWeeks.value.length - 1) {
-    selectedWeekNumber.value = allWeeks.value[index + 1].weekNumber
+    selectedWeekNumber.value = allWeeks.value[index + 1]!.weekNumber
     emit('search')
   }
 }

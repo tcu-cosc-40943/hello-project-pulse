@@ -40,14 +40,14 @@
     "@vue/eslint-config-prettier": "^9.0.0",
     "@vue/eslint-config-typescript": "^13.0.0",
     "@vue/tsconfig": "^0.8.1",
-    "cypress": "^13.17.0",
+    "cypress": "^16.0.0",
     "eslint": "^8.57.1",
     "eslint-plugin-vue": "^9.33.0",
     "npm-run-all2": "^6.2.6",
     "prettier": "^3.6.2",
     "sass": "^1.93.0",
     "typescript": "~5.9.2",
-    "vite": "^5.4.20",
+    "vite": "^8.2.2",
     "vue-tsc": "^2.2.12"
   }
 }
