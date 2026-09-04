@@ -66,8 +66,7 @@ public class ActivityController {
     @PatchMapping("/{activityId}/comments")
     public Result addActivityComment(@PathVariable Integer activityId, @RequestBody Map<String, String> commentMap) {
         String comment = commentMap.get("comment");
-        Activity updatedActivity = this.activityService.addActivityComment(activityId, comment);
-        ActivityDto updatedActivityDto = this.activityToActivityDtoConverter.convert(updatedActivity);
+        this.activityService.addActivityComment(activityId, comment);
         return new Result(true, StatusCode.SUCCESS, "Add comment successfully", null);
     }
 
