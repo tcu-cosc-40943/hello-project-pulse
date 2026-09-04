@@ -108,6 +108,7 @@ async function login() {
     await loginForm.value.validate() // Validate the form
   } catch (error) {
     console.error('Validation failed or an error occurred:', error)
+    return
   }
 
   isLoading.value = true
