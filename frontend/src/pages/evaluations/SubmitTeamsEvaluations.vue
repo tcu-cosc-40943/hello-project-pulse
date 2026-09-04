@@ -140,7 +140,8 @@ import type {
   PeerEvaluation,
   Rating,
   SubmitPeerEvaluationResponse,
-  UpdatePeerEvaluationResponse
+  UpdatePeerEvaluationResponse,
+  SendPeerEvaluationSubmissionConfirmationEmailResponse
 } from '@/apis/evaluation/types'
 
 const previousWeek = ref<string>('')
@@ -239,8 +240,9 @@ async function submitPeerEvaluations() {
     isLoading.value = false
 
     // Send an submission confirmation email to the submitter
-    await sendPeerEvaluationSubmissionConfirmationEmail(previousWeekRange.value)
-    ElMessage.success('A confirmation email has been sent to you.')
+    const receiptResult: SendPeerEvaluationSubmissionConfirmationEmailResponse =
+      await sendPeerEvaluationSubmissionConfirmationEmail(previousWeekRange.value)
+    ElMessage.success(receiptResult.message)
   }
 }
 

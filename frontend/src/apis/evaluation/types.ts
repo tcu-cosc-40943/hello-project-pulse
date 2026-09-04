@@ -91,3 +91,10 @@ export interface GetWeeklyPeerEvaluationsForStudentResponse {
   message: string
   data: PeerEvaluation[]
 }
+
+export interface SendPeerEvaluationSubmissionConfirmationEmailResponse {
+  flag: boolean
+  code: number
+  message: string
+  data: null
+}
